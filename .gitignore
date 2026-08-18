@@ -1,0 +1,10 @@
+# ⚠️ NE JAMAIS PUBLIER : ce fichier contient le mot de passe du tableau de bord.
+supabase-admin.sql
+
+# Photo originale 4000 × 6000 : inutile au site, elle reste sur le disque.
+photo.jpg
+
+# Divers
+Thumbs.db
+desktop.ini
+.DS_Store

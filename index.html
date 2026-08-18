@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Désiré &amp; Diane — 17 octobre 2026</title>
+<meta name="description" content="Désiré KENY et Diane TOUNGUI se marient le 17 octobre 2026. Confirmez votre présence.">
+
+<meta property="og:title" content="Désiré &amp; Diane — 17 octobre 2026">
+<meta property="og:description" content="Nous serions honorés de vous compter parmi nos invités. Confirmez votre présence.">
+<meta property="og:image" content="photo-small.jpg">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="demo-banner" class="demo-banner" hidden>
+  <strong>Mode démonstration</strong> — Supabase n'est pas encore configuré&nbsp;: les réponses restent dans le navigateur de l'invité et ne parviennent pas aux mariés.
+  <span class="demo-banner__hint">Ce bandeau est visible par tous les visiteurs. N'envoyez pas encore le lien&nbsp;: il disparaîtra dès que les deux clés seront renseignées dans <code>config.js</code> (voir README.md).</span>
+</div>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="accueil">
+  <div class="hero__text">
+    <p class="overline">Nous nous marions</p>
+    <h1 class="names">
+      <span>Désiré</span>
+      <span class="amp">&amp;</span>
+      <span>Diane</span>
+    </h1>
+    <p class="hero__date" data-date-texte>Samedi 17 octobre 2026</p>
+
+    <div class="countdown" id="countdown" aria-label="Compte à rebours">
+      <div class="countdown__cell"><b data-cd="j">–</b><span>jours</span></div>
+      <div class="countdown__cell"><b data-cd="h">–</b><span>heures</span></div>
+      <div class="countdown__cell"><b data-cd="m">–</b><span>minutes</span></div>
+      <div class="countdown__cell"><b data-cd="s">–</b><span>secondes</span></div>
+    </div>
+
+    <a class="btn btn--primary" href="#rsvp">Confirmer ma présence</a>
+  </div>
+
+  <div class="hero__photo">
+    <img src="photo-web.jpg" alt="Désiré et Diane assis côte à côte dans un jardin"
+         width="1400" height="2100" fetchpriority="high">
+  </div>
+</header>
+
+<!-- ============================ NAV ============================ -->
+<nav class="nav" id="nav">
+  <a href="#accueil">Accueil</a>
+  <a href="#invitation">Invitation</a>
+  <a href="#theme">Thème</a>
+  <a href="#programme">Programme</a>
+  <a href="#rsvp">Confirmation</a>
+</nav>
+
+<!-- ========================= INVITATION ========================= -->
+<section class="section section--invitation" id="invitation">
+  <div class="wrap wrap--narrow center">
+    <span class="ornament">✦</span>
+    <h2 class="h2">Notre invitation</h2>
+    <div class="lede" id="mot-accueil"></div>
+    <p class="signature">Désiré &amp; Diane</p>
+  </div>
+</section>
+
+<!-- ============================ THÈME ============================ -->
+<section class="section section--theme" id="theme">
+  <div class="wrap wrap--narrow center">
+    <span class="ornament">✦</span>
+    <h2 class="h2" id="theme-titre">Le thème</h2>
+    <p class="theme__sous" id="theme-sous"></p>
+    <p class="theme__accroche" id="theme-accroche"></p>
+    <div class="theme__rule" aria-hidden="true"></div>
+    <div class="lede" id="theme-texte"></div>
+    <div class="palette" id="palette" aria-label="Palette de couleurs du mariage"></div>
+  </div>
+</section>
+
+<!-- ========================== PROGRAMME ========================== -->
+<section class="section section--programme" id="programme">
+  <div class="wrap">
+    <div class="center">
+      <span class="ornament">✦</span>
+      <h2 class="h2">Le déroulé de la journée</h2>
+      <p class="section__sub" data-date-texte>Samedi 17 octobre 2026</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============================ RSVP ============================ -->
+<section class="section section--rsvp" id="rsvp">
+  <div class="wrap wrap--form">
+    <div class="center">
+      <span class="ornament">✦</span>
+      <h2 class="h2">Confirmation de présence</h2>
+      <p class="lede lede--tight">
+        Nous serions honorés de te compter parmi nos invités et de partager ce moment
+        unique avec toi&nbsp;! Pour nous aider dans nos préparatifs, pourrais-tu nous
+        confirmer ta présence&nbsp;?
+      </p>
+      <p class="deadline" id="deadline"></p>
+    </div>
+
+    <form class="form" id="rsvp-form" novalidate>
+
+      <!-- 1 -->
+      <fieldset class="field">
+        <label class="q" for="nom">Quel est ton nom&nbsp;? <span class="req">*</span></label>
+        <input class="input" type="text" id="nom" name="nom" autocomplete="name"
+               placeholder="Nom et prénom" required>
+        <p class="err" data-err-for="nom"></p>
+      </fieldset>
+
+      <!-- 2 -->
+      <fieldset class="field">
+        <legend class="q">Seras-tu présent(e) à la mairie&nbsp;? <span class="req">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="mairie" value="Oui, je serai là." required><span>Oui, je serai là.</span></label>
+          <label class="choice"><input type="radio" name="mairie" value="Désolé, je ne peux pas venir."><span>Désolé, je ne peux pas venir.</span></label>
+        </div>
+        <p class="err" data-err-for="mairie"></p>
+      </fieldset>
+
+      <!-- 3 -->
+      <fieldset class="field">
+        <legend class="q">Seras-tu présent(e) à la réception&nbsp;? <span class="req">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="reception" value="Oui, je serai là." required><span>Oui, je serai là.</span></label>
+          <label class="choice"><input type="radio" name="reception" value="Désolé, je ne peux pas venir."><span>Désolé, je ne peux pas venir.</span></label>
+        </div>
+        <p class="err" data-err-for="reception"></p>
+      </fieldset>
+
+      <!-- 5 -->
+      <fieldset class="field">
+        <legend class="q">Tu es invité(e) par&nbsp;: <span class="req">*</span></legend>
+        <div class="choices choices--row">
+          <label class="choice"><input type="radio" name="invite_par" value="Désiré" required><span>Désiré</span></label>
+          <label class="choice"><input type="radio" name="invite_par" value="Diane"><span>Diane</span></label>
+          <label class="choice"><input type="radio" name="invite_par" value="Les deux"><span>Les deux</span></label>
+        </div>
+        <p class="err" data-err-for="invite_par"></p>
+      </fieldset>
+
+      <!-- bonus -->
+      <fieldset class="field">
+        <label class="q" for="message">Un mot pour les mariés&nbsp;? <span class="opt">(facultatif)</span></label>
+        <textarea class="input" id="message" name="message" rows="3"
+                  placeholder="Votre message nous fera très plaisir…"></textarea>
+      </fieldset>
+
+      <p class="form-error" id="form-error" hidden></p>
+
+      <button class="btn btn--primary btn--block" type="submit" id="submit-btn">Envoyer ma réponse</button>
+      <p class="form-note">Une seule réponse par invité. En cas d'erreur, renvoyez simplement le formulaire.</p>
+    </form>
+
+    <!-- écran de remerciement -->
+    <div class="thanks" id="thanks" hidden>
+      <span class="ornament">✦</span>
+      <h3 class="h3" id="thanks-title">Merci&nbsp;!</h3>
+      <p id="thanks-text"></p>
+      <button class="btn btn--ghost" type="button" id="again">Envoyer une autre réponse</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="footer">
+  <div class="wrap center">
+    <p class="footer__names">Désiré KENY &amp; Diane TOUNGUI</p>
+    <p class="footer__date" data-date-texte>Samedi 17 octobre 2026</p>
+    <div class="footer__infos" id="footer-infos"></div>
+    <p class="footer__credit">Avec toute notre affection ✦</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
