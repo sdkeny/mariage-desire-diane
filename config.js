@@ -70,7 +70,7 @@ window.MARIAGE = {
 
   /* ---------- Infos pratiques (bas de page) ----------
      Laissez une chaîne vide "" pour masquer une ligne.               */
-  dressCode: "Romance vintage · Old money — noir, or, champagne, ivoire.",
+  dressCode: "Romance vintage · Old money",
   contactNom: "Pour toute question",
   contactValeur: "sevarainkeny@gmail.com",
 
