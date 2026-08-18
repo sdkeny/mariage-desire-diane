@@ -393,10 +393,45 @@
       donnees.map(function (r) { return cols.map(function (c) { return cell(r[c]); }).join(";"); })
     );
     var BOM = "\uFEFF"; // pour qu'Excel ouvre le fichier avec les bons accents
-    var blob = new Blob([BOM + lignes.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var contenu = BOM + lignes.join("\r\n");
+    var nom = "reponses-mariage-" + new Date().toISOString().slice(0, 10);
+
+    // Page publi\u00E9e : le t\u00E9l\u00E9chargement passe par la visionneuse, qui demande
+    // confirmation. Fichier local : t\u00E9l\u00E9chargement direct du navigateur.
+    if (window.claude && typeof window.claude.use === "function") {
+      window.claude.use("downloads").then(function (dl) {
+        if (!dl) return telechargerDirect(nom + ".csv", contenu);
+
+        return dl.save({ filename: nom + ".csv", data: contenu })
+          .then(function () { info("Export enregistr\u00E9."); })
+          .catch(function (err) {
+            if (err && err.code === "extension_not_enabled") {
+              return dl.save({ filename: nom + ".txt", data: contenu }).then(function () {
+                info("Export enregistr\u00E9 en <code>.txt</code>. Dans Excel&nbsp;: " +
+                     "<b>Donn\u00E9es \u2192 Obtenir des donn\u00E9es \u2192 \u00C0 partir d'un fichier texte</b>, " +
+                     "s\u00E9parateur <b>point-virgule</b>.");
+              });
+            }
+            throw err;
+          })
+          .catch(function (err) {
+            var c = (err && err.code) || "";
+            if (c === "declined") info("Export annul\u00E9.", "err");
+            else if (c === "rate_limited") info("Patientez un instant avant de r\u00E9essayer.", "err");
+            else info("Export impossible" + (c ? " (" + c + ")" : "") + ".", "err");
+          });
+      });
+      return;
+    }
+
+    telechargerDirect(nom + ".csv", contenu);
+  }
+
+  function telechargerDirect(nomFichier, contenu) {
+    var blob = new Blob([contenu], { type: "text/csv;charset=utf-8;" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "reponses-mariage-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.download = nomFichier;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
