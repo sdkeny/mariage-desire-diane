@@ -75,7 +75,7 @@ window.MARIAGE = {
   contactValeur: "sevarainkeny@gmail.com",
 
   /* ---------- Date limite de réponse ---------- */
-  dateLimiteRSVP: "Merci de nous répondre avant le 1er septembre 2026.",
+  dateLimiteRSVP: "Merci de nous répondre avant le 1er octobre 2026.",
 
   /* =====================================================================
      SUPABASE — où sont enregistrées les réponses des invités.
