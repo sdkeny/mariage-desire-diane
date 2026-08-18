@@ -29,8 +29,6 @@
     if (M.nomComplet) {
       var fn = $(".footer__names");
       if (fn) fn.textContent = M.nomComplet;
-      document.title = (M.marie || "Désiré") + " & " + (M.mariee || "Diane") +
-                       " — " + (M.dateTexte || "");
     }
 
     // Mot d'accueil
