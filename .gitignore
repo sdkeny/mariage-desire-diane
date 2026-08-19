@@ -8,3 +8,6 @@ photo.jpg
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Sauvegarde des anciennes photos (local uniquement)
+.photos-backup/

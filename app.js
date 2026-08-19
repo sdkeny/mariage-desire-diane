@@ -271,8 +271,19 @@
     var manquants = [];
 
     CHAMPS_REQUIS.forEach(function (nom) {
-      var ok = nom === "nom" ? form.nom.value.trim() !== "" : !!valeur(form, nom);
-      marquer(form, nom, ok, "Merci de répondre à cette question.");
+      var ok, message;
+      if (nom === "nom") {
+        // on attend au moins deux mots : le nom et le prénom
+        var mots = form.nom.value.trim().split(/\s+/).filter(Boolean);
+        ok = mots.length >= 2;
+        message = mots.length === 0
+          ? "Merci d'indiquer ton nom et ton prénom."
+          : "Merci d'indiquer ton nom également (nom et prénom).";
+      } else {
+        ok = !!valeur(form, nom);
+        message = "Merci de répondre à cette question.";
+      }
+      marquer(form, nom, ok, message);
       if (!ok) manquants.push(nom);
     });
 

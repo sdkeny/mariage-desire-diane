@@ -19,7 +19,7 @@ window.MARIAGE = {
 
   /* ---------- Le mot d'accueil ---------- */
   motAccueil: [
-    "Après avoir marché côte à côte, ri, prié et rêvé ensemble, nous avons décidé de continuer la route à deux — pour de bon.",
+    "De nos pas côte à côte sont nés des rires, des prières et des rêves communs. Aujourd’hui, nous choisissons de poursuivre ce chemin à deux, pour toujours.",
     "Le 17 octobre 2026, nous nous dirons oui. Et rien n'aurait vraiment le même goût sans vous à nos côtés."
   ],
 
