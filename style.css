@@ -144,7 +144,7 @@ img{ max-width:100%; display:block; }
 /* ---------------------------- photo ---------------------------- */
 .hero__photo{ position:relative; overflow:hidden; background:var(--champagne); }
 .hero__photo img{
-  width:100%; height:100%; object-fit:cover; object-position:center 14%;
+  width:100%; height:100%; object-fit:cover; object-position:center 45%;
   filter:contrast(1.03);
 }
 /* fondu vers l'ivoire côté texte */
@@ -161,7 +161,7 @@ img{ max-width:100%; display:block; }
 @media (max-width:900px){
   .hero{ grid-template-columns:1fr; min-height:auto; }
   .hero__photo{ order:-1; height:62svh; }
-  .hero__photo img{ object-position:center 18%; }
+  .hero__photo img{ object-position:center 45%; }
   .hero__photo::after{
     background:linear-gradient(0deg, var(--ivoire) 0%, rgba(244,239,230,0) 32%);
   }
