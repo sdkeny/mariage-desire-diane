@@ -1,5 +1,5 @@
 /* =====================================================================
-   Désiré & Diane — logique du site
+   Désiré & Valdine — logique du site
    Rien à modifier ici : tout se règle dans config.js
    ===================================================================== */
 (function () {

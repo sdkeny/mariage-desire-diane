@@ -70,7 +70,7 @@ main et où elle reste dans votre navigateur.
 
 Tout se passe dans le tableau de bord Supabase, il n'y a rien à installer.
 
-**https://supabase.com/dashboard/project/_/editor** → table **`rsvp`** dans la liste de gauche.
+**https://supabase.com/dashboard/project/ugmlrzlwveavsljwerci/editor** → table **`rsvp`** dans la liste de gauche.
 
 Vous y trouvez :
 
@@ -104,7 +104,7 @@ dossier qu'eux pour fonctionner.
 
 ## 4. Mettre le site en ligne (GitHub Pages)
 
-1. Créez un dépôt GitHub, par exemple `mariage-desire-diane`.
+1. Créez un dépôt GitHub, par exemple `mariage-desire-Valdine`.
 2. Envoyez-y **le contenu de ce dossier** (pas le dossier parent) :
 
    ```bash
@@ -113,14 +113,14 @@ dossier qu'eux pour fonctionner.
    git add .
    git commit -m "Site de mariage"
    git branch -M main
-   git remote add origin https://github.com/VOTRE-COMPTE/mariage-desire-diane.git
+   git remote add origin https://github.com/sdkeny/mariage-desire-Valdine.git
    git push -u origin main
    ```
 
 3. Sur GitHub : **Settings** → **Pages** → Source : `Deploy from a branch`,
    branche `main`, dossier `/ (root)` → **Save**.
 4. Au bout d'une minute, le site est à
-   `https://VOTRE-COMPTE.github.io/mariage-desire-diane/`.
+   `https://sdkeny.github.io/mariage-desire-Valdine/`.
    C'est ce lien que vous envoyez aux invités.
 
 > ⚠️ **Attention** : `C:\Users\sevar` est déjà un dépôt Git relié à un GitHub public.

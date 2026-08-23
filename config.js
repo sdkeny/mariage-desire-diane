@@ -8,8 +8,8 @@ window.MARIAGE = {
 
   /* ---------- Les mariés ---------- */
   marie:  "Désiré",
-  mariee: "Diane",
-  nomComplet: "Désiré KENY & Diane TOUNGUI",
+  mariee: "Valdine",
+  nomComplet: "Désiré KENY & Valdine TOUNGUI",
 
   /* ---------- La date ----------
      Format : "AAAA-MM-JJTHH:MM:SS" (heure du premier événement).
